@@ -1,0 +1,52 @@
+
+========== MINI-COURIER PLANNER ==========
+Vehicle capacity: 25 kg
+
+1) PARCEL PRIORITIZATION (Merge Sort)
+  P108: priority=5, deadline=1, weight=3 kg, value=45, destination=South Gate
+  P101: priority=5, deadline=2, weight=8 kg, value=90, destination=North Hub
+  P104: priority=5, deadline=3, weight=5 kg, value=65, destination=South Gate
+  P102: priority=4, deadline=1, weight=6 kg, value=75, destination=East Market
+  P105: priority=4, deadline=2, weight=7 kg, value=95, destination=East Market
+  P107: priority=3, deadline=2, weight=9 kg, value=100, destination=West Park
+  P103: priority=3, deadline=4, weight=10 kg, value=110, destination=West Park
+  P106: priority=2, deadline=5, weight=4 kg, value=55, destination=North Hub
+
+2) OPTIMAL PACKING (0/1 Knapsack DP)
+  SELECT P108 -> South Gate (3 kg, value 45)
+  SELECT P104 -> South Gate (5 kg, value 65)
+  SELECT P102 -> East Market (6 kg, value 75)
+  SELECT P105 -> East Market (7 kg, value 95)
+  SELECT P106 -> North Hub (4 kg, value 55)
+Total packed weight: 25 / 25 kg
+Maximum total value: 335
+
+3) SHORTEST PATHS (Dijkstra)
+  Depot -> East Market: 8.06 distance units
+  Depot -> North Hub: 6.32 distance units
+  Depot -> South Gate: 5.10 distance units
+  East Market -> North Hub: 5.39 distance units
+  East Market -> South Gate: 10.82 distance units
+  North Hub -> South Gate: 11.05 distance units
+
+4) DELIVERY TOUR (Nearest Neighbor TSP Approximation)
+  Route: Depot -> South Gate -> East Market -> North Hub -> Depot
+  Total tour length (including return to depot): 27.63 distance units
+
+Note: Coordinates and straight-line distances are illustrative, not live road distances.
+
+Running performance benchmark...
+Benchmark data saved to: /mnt/data/Mini_Courier_Planner/outputs/runtime_benchmark.csv
+Runtime chart saved to: /mnt/data/Mini_Courier_Planner/outputs/runtime_comparison.png
+
+STDERR:
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.

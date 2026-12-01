@@ -1,0 +1,9 @@
+parcel_id,destination,weight,value,priority,deadline
+P101,North Hub,8,90,5,2
+P102,East Market,6,75,4,1
+P103,West Park,10,110,3,4
+P104,South Gate,5,65,5,3
+P105,East Market,7,95,4,2
+P106,North Hub,4,55,2,5
+P107,West Park,9,100,3,2
+P108,South Gate,3,45,5,1
